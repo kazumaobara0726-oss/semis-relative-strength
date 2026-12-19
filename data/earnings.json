@@ -56,9 +56,9 @@
    "source": "yfinance"
   },
   {
-   "date": "2027-02-09",
+   "date": "2027-02-08",
    "hour": "amc",
-   "source": "yfinance"
+   "source": "finnhub"
   }
  ],
  "AMAT": [
@@ -118,9 +118,9 @@
    "source": "yfinance"
   },
   {
-   "date": "2027-02-11",
-   "hour": "amc",
-   "source": "yfinance"
+   "date": "2027-02-10",
+   "hour": "",
+   "source": "finnhub"
   }
  ],
  "AMD": [
@@ -180,9 +180,9 @@
    "source": "yfinance"
   },
   {
-   "date": "2027-02-02",
+   "date": "2027-02-01",
    "hour": "amc",
-   "source": "yfinance"
+   "source": "finnhub"
   }
  ],
  "AMKR": [
@@ -244,7 +244,7 @@
   {
    "date": "2027-02-08",
    "hour": "amc",
-   "source": "yfinance"
+   "source": "finnhub"
   }
  ],
  "ARM": [
@@ -304,9 +304,9 @@
    "source": "yfinance"
   },
   {
-   "date": "2027-02-03",
-   "hour": "amc",
-   "source": "yfinance"
+   "date": "2027-02-02",
+   "hour": "",
+   "source": "finnhub"
   }
  ],
  "ASML": [
@@ -367,8 +367,8 @@
   },
   {
    "date": "2027-01-27",
-   "hour": "bmo",
-   "source": "yfinance"
+   "hour": "amc",
+   "source": "finnhub"
   }
  ],
  "AVGO": [
@@ -425,12 +425,12 @@
   {
    "date": "2026-12-09",
    "hour": "amc",
-   "source": "yfinance"
+   "source": "finnhub"
   },
   {
-   "date": "2027-03-03",
-   "hour": "amc",
-   "source": "yfinance"
+   "date": "2027-03-02",
+   "hour": "",
+   "source": "finnhub"
   }
  ],
  "BE": [
@@ -490,9 +490,9 @@
    "source": "yfinance"
   },
   {
-   "date": "2027-02-04",
+   "date": "2027-02-03",
    "hour": "amc",
-   "source": "yfinance"
+   "source": "finnhub"
   }
  ],
  "CAT": [
@@ -554,7 +554,7 @@
   {
    "date": "2027-02-02",
    "hour": "bmo",
-   "source": "yfinance"
+   "source": "finnhub"
   }
  ],
  "CBRS": [
@@ -636,9 +636,9 @@
    "source": "yfinance"
   },
   {
-   "date": "2027-02-03",
-   "hour": "amc",
-   "source": "yfinance"
+   "date": "2027-02-02",
+   "hour": "",
+   "source": "finnhub"
   }
  ],
  "CRDO": [
@@ -695,12 +695,12 @@
   {
    "date": "2026-12-01",
    "hour": "amc",
-   "source": "yfinance"
+   "source": "finnhub"
   },
   {
-   "date": "2027-03-03",
-   "hour": "amc",
-   "source": "yfinance"
+   "date": "2027-03-02",
+   "hour": "",
+   "source": "finnhub"
   }
  ],
  "CRWV": [
@@ -740,9 +740,9 @@
    "source": "yfinance"
   },
   {
-   "date": "2027-02-25",
-   "hour": "amc",
-   "source": "yfinance"
+   "date": "2027-02-26",
+   "hour": "",
+   "source": "finnhub"
   }
  ],
  "FORM": [
@@ -802,9 +802,9 @@
    "source": "yfinance"
   },
   {
-   "date": "2027-02-03",
-   "hour": "amc",
-   "source": "yfinance"
+   "date": "2027-02-02",
+   "hour": "",
+   "source": "finnhub"
   }
  ],
  "INTC": [
@@ -864,9 +864,9 @@
    "source": "yfinance"
   },
   {
-   "date": "2027-01-28",
+   "date": "2027-01-20",
    "hour": "amc",
-   "source": "yfinance"
+   "source": "finnhub"
   }
  ],
  "IREN": [
@@ -926,9 +926,9 @@
    "source": "yfinance"
   },
   {
-   "date": "2027-02-04",
-   "hour": "amc",
-   "source": "yfinance"
+   "date": "2027-02-03",
+   "hour": "",
+   "source": "finnhub"
   }
  ],
  "KLAC": [
@@ -988,9 +988,9 @@
    "source": "yfinance"
   },
   {
-   "date": "2027-01-28",
-   "hour": "amc",
-   "source": "yfinance"
+   "date": "2027-01-27",
+   "hour": "",
+   "source": "finnhub"
   }
  ],
  "LITE": [
@@ -1050,9 +1050,9 @@
    "source": "yfinance"
   },
   {
-   "date": "2027-02-02",
-   "hour": "bmo",
-   "source": "yfinance"
+   "date": "2027-02-01",
+   "hour": "amc",
+   "source": "finnhub"
   }
  ],
  "LRCX": [
@@ -1112,9 +1112,9 @@
    "source": "yfinance"
   },
   {
-   "date": "2027-01-27",
-   "hour": "amc",
-   "source": "yfinance"
+   "date": "2027-01-26",
+   "hour": "",
+   "source": "finnhub"
   }
  ],
  "MRVL": [
@@ -1171,12 +1171,12 @@
   {
    "date": "2026-12-01",
    "hour": "amc",
-   "source": "yfinance"
+   "source": "finnhub"
   },
   {
    "date": "2027-03-04",
    "hour": "amc",
-   "source": "yfinance"
+   "source": "finnhub"
   }
  ],
  "MU": [
@@ -1233,12 +1233,12 @@
   {
    "date": "2026-12-17",
    "hour": "amc",
-   "source": "yfinance"
+   "source": "finnhub"
   },
   {
-   "date": "2027-03-24",
-   "hour": "amc",
-   "source": "yfinance"
+   "date": "2027-03-16",
+   "hour": "",
+   "source": "finnhub"
   }
  ],
  "NBIS": [
@@ -1298,9 +1298,9 @@
    "source": "yfinance"
   },
   {
-   "date": "2027-02-11",
-   "hour": "bmo",
-   "source": "yfinance"
+   "date": "2027-02-10",
+   "hour": "",
+   "source": "finnhub"
   }
  ],
  "NVDA": [
@@ -1360,9 +1360,9 @@
    "source": "yfinance"
   },
   {
-   "date": "2027-02-24",
+   "date": "2027-02-23",
    "hour": "amc",
-   "source": "yfinance"
+   "source": "finnhub"
   }
  ],
  "QCOM": [
@@ -1422,9 +1422,9 @@
    "source": "yfinance"
   },
   {
-   "date": "2027-02-03",
-   "hour": "amc",
-   "source": "yfinance"
+   "date": "2027-02-02",
+   "hour": "",
+   "source": "finnhub"
   }
  ],
  "SITM": [
@@ -1484,9 +1484,9 @@
    "source": "yfinance"
   },
   {
-   "date": "2027-02-03",
+   "date": "2027-02-02",
    "hour": "amc",
-   "source": "yfinance"
+   "source": "finnhub"
   }
  ],
  "SKHY": [
@@ -1502,8 +1502,8 @@
   },
   {
    "date": "2027-01-27",
-   "hour": "amc",
-   "source": "yfinance"
+   "hour": "",
+   "source": "finnhub"
   }
  ],
  "SNDK": [
@@ -1543,9 +1543,9 @@
    "source": "yfinance"
   },
   {
-   "date": "2027-02-10",
-   "hour": "amc",
-   "source": "yfinance"
+   "date": "2027-01-27",
+   "hour": "",
+   "source": "finnhub"
   }
  ],
  "STX": [
@@ -1605,9 +1605,9 @@
    "source": "yfinance"
   },
   {
-   "date": "2027-01-26",
-   "hour": "amc",
-   "source": "yfinance"
+   "date": "2027-01-25",
+   "hour": "",
+   "source": "finnhub"
   }
  ],
  "TER": [
@@ -1667,9 +1667,9 @@
    "source": "yfinance"
   },
   {
-   "date": "2027-01-27",
+   "date": "2027-02-01",
    "hour": "amc",
-   "source": "yfinance"
+   "source": "finnhub"
   }
  ],
  "TSEM": [
@@ -1729,9 +1729,9 @@
    "source": "yfinance"
   },
   {
-   "date": "2027-02-10",
+   "date": "2027-02-09",
    "hour": "bmo",
-   "source": "yfinance"
+   "source": "finnhub"
   }
  ],
  "TSM": [
@@ -1791,9 +1791,9 @@
    "source": "yfinance"
   },
   {
-   "date": "2027-01-14",
+   "date": "2027-01-13",
    "hour": "bmo",
-   "source": "yfinance"
+   "source": "finnhub"
   }
  ],
  "TXN": [
@@ -1853,9 +1853,9 @@
    "source": "yfinance"
   },
   {
-   "date": "2027-01-26",
+   "date": "2027-01-25",
    "hour": "amc",
-   "source": "yfinance"
+   "source": "finnhub"
   }
  ],
  "VRT": [
@@ -1915,9 +1915,9 @@
    "source": "yfinance"
   },
   {
-   "date": "2027-02-10",
-   "hour": "bmo",
-   "source": "yfinance"
+   "date": "2027-02-09",
+   "hour": "amc",
+   "source": "finnhub"
   }
  ],
  "WDC": [
@@ -1977,9 +1977,9 @@
    "source": "yfinance"
   },
   {
-   "date": "2027-01-28",
-   "hour": "amc",
-   "source": "yfinance"
+   "date": "2027-01-27",
+   "hour": "",
+   "source": "finnhub"
   }
  ]
 }
