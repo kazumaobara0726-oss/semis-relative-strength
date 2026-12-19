@@ -13,6 +13,7 @@ function md(iso) { const d = new Date(iso + "T00:00:00"); return `${d.getMonth()
 
 let DATA = null;
 let filter = "すべて";
+let groupMode = "strong";
 
 /* ---------- ツールチップ ---------- */
 const tip = $("#tooltip");
@@ -27,17 +28,18 @@ function showTip(html, x, y) {
 function hideTip() { tip.hidden = true; }
 
 /* ---------- 色 ---------- */
-function boxStyle(pts, maxAbs = 6) {
+function boxStyle(pts, weak = false, maxAbs = 6) {
   if (pts == null) return "";
   if (pts === 0) return "";
   const k = Math.min(Math.abs(pts) / maxAbs, 1);
   const mix = Math.round(28 + k * 72);
-  const v = pts > 0 ? "--pos" : "--neg";
+  const v = (pts > 0) !== weak ? "--pos" : "--neg";
   const fg = mix > 58 ? "color:#fff;" : "";
   return `background:color-mix(in oklab, var(${v}) ${mix}%, var(--surface-1));${fg}`;
 }
 
-function boxesHTML(win) {
+const WEAK_STATUS = { win: "負け（弱さに加点）", loss: "勝ち（弱さから減点）", tie: "引き分け" };
+function boxesHTML(win, weak = false) {
   if (!win || !win.length) return `<div class="boxes"><span class="hint">採点前</span></div>`;
   return `<div class="boxes">` + win.map((w) => {
     if (w.status === "earn") {
@@ -45,8 +47,10 @@ function boxesHTML(win) {
     }
     const cls = ["box", w.counted ? "" : "dim", w.reset ? "reset" : ""].join(" ");
     const note = w.reset ? "（2日続けて負け → リセット）" : !w.counted ? "（リセット前のためスコア対象外）" : "";
-    const label = `${md(w.date)} ${STATUS[w.status]} ${sign(w.pts)}点${note}`;
-    return `<span class="${cls}" style="${boxStyle(w.pts)}" data-tip="${esc(label)}" aria-label="${esc(label)}">${w.pts == null ? "" : (w.pts > 0 ? "+" : "") + w.pts.toFixed(1)}</span>`;
+    const st = weak ? WEAK_STATUS[w.status] : STATUS[w.status];
+    const wt = w.counted && w.w != null ? ` × 重み${w.w.toFixed(1)} = ${sign(w.pts * w.w)}` : "";
+    const label = `${md(w.date)} ${st} ${sign(w.pts)}点${wt}${note}`;
+    return `<span class="${cls}" style="${boxStyle(w.pts, weak)}" data-tip="${esc(label)}" aria-label="${esc(label)}">${w.pts == null ? "" : Math.abs(w.pts) < 0.05 ? "0.0" : (w.pts > 0 ? "+" : "") + w.pts.toFixed(1)}</span>`;
   }).join("") + `</div>`;
 }
 
@@ -71,24 +75,40 @@ function earnBadge(e) {
 }
 
 /* ---------- サブセクター ---------- */
+function weakStreakText(e) {
+  if (e.status === "earn") return "決算反応日";
+  if (e.w_streak > 0) return `${e.w_streak}日連続の負け`;
+  return e.status === "win" ? "直近は勝ち" : "—";
+}
+
 function renderGroups() {
-  const gs = DATA.groups;
-  const maxAbs = Math.max(1, ...gs.map((g) => Math.abs(g.score || 0)));
+  const weak = groupMode === "weak";
+  const pre = weak ? "w_" : "";
+  document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.mode === groupMode)));
+  $("#group-hint").textContent = weak
+    ? "独自の値動きがマイナスの日が続くほど高スコアです（SOXが上げた日の負けは2倍）。マスは直近5日の弱さの点数です（左が古い日）。"
+    : "所属銘柄の平均の値動きを、個別銘柄と同じルールで採点しています。マスは直近5日の点数です（左が古い日）。";
+  const gs = [...DATA.groups].sort((a, b) => (a[pre + "rank"] ?? 99) - (b[pre + "rank"] ?? 99));
+  const maxAbs = Math.max(1, ...gs.map((g) => Math.abs(g[pre + "score"] || 0)));
   $("#groups").innerHTML = gs.map((g) => {
-    const s = g.score || 0;
+    const s = g[pre + "score"] || 0;
     const w = (Math.abs(s) / maxAbs) * 50;
+    const good = (s >= 0) !== weak;
     const fill = s >= 0
-      ? `left:50%;width:${w}%;background:var(--pos)`
-      : `left:${50 - w}%;width:${w}%;background:var(--neg)`;
+      ? `left:50%;width:${w}%;background:var(${good ? "--pos" : "--neg"})`
+      : `left:${50 - w}%;width:${w}%;background:var(${good ? "--pos" : "--neg"})`;
+    const sc = g[pre + "score"];
+    const scInk = sc == null || sc === 0 ? "" : (sc > 0) !== weak ? "pos-ink" : "neg-ink";
     return `<div class="g-row" role="row" tabindex="0" data-group="${esc(g.name)}">
-      <div class="g-rank num">${g.rank ?? "—"}</div>
-      <div class="g-move num" aria-label="前日からの順位の変化">${moveHTML(g.rank, g.prev_rank)}</div>
+      <div class="g-rank num">${g[pre + "rank"] ?? "—"}</div>
+      <div class="g-move num" aria-label="前日からの順位の変化">${moveHTML(g[pre + "rank"], g[pre + "prev_rank"])}</div>
       <div class="g-name">${esc(g.name)}<span class="g-members">${g.members.map(esc).join(" · ")}</span></div>
-      ${boxesHTML(g.window)}
+      ${boxesHTML(g[pre + "window"], weak)}
       <div class="bar" aria-hidden="true"><span class="zero"></span><span class="fill" style="${fill}"></span></div>
-      <div><div class="g-score num ${ink(g.score)}">${sign(g.score, 1)}</div><div class="g-streak">${streakText(g)}</div></div>
+      <div><div class="g-score num ${scInk}">${sign(sc, 1)}</div><div class="g-streak">${weak ? weakStreakText(g) : streakText(g)}</div></div>
     </div>`;
   }).join("");
+  bindBoxTips($("#groups"));
   document.querySelectorAll(".g-row").forEach((row) => {
     const go = () => { setFilter(row.dataset.group); $("#filters").scrollIntoView({ behavior: "smooth", block: "start" }); };
     row.addEventListener("click", go);
@@ -252,7 +272,7 @@ function openDetail(ticker) {
 }
 $("#detail-close").addEventListener("click", () => dlg.close());
 dlg.addEventListener("click", (ev) => { if (ev.target === dlg) dlg.close(); });
-dlg.addEventListener("close", () => { hideTip(); document.querySelector("body > .viz-root").appendChild(tip); dlg._draw = null; });
+dlg.addEventListener("close", () => { hideTip(); document.querySelector("body > .viz-root:not(.tooltip)").appendChild(tip); dlg._draw = null; });
 addEventListener("resize", () => { if (dlg.open && dlg._draw) dlg._draw(); });
 
 function bindBoxTips(root) {
@@ -280,10 +300,11 @@ async function main() {
     ／ 更新 ${gen.toLocaleString("ja-JP", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}
     ${DATA.missing && DATA.missing.length ? `<br>取得できなかった銘柄: ${DATA.missing.map(esc).join(", ")}` : ""}`;
   $("#demo-banner").hidden = !DATA.demo;
+  document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => { groupMode = t.dataset.mode; renderGroups(); }));
   renderGroups();
   renderFilters();
   renderStocks();
-  bindBoxTips(document);
+  bindBoxTips($("#stocks"));
   new MutationObserver(() => bindBoxTips($("#stocks"))).observe($("#stocks"), { childList: true });
 }
 main();

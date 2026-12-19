@@ -5,10 +5,11 @@ import pytest
 from rs.scoring import EARN, LOSS, WIN, Params, RuleState, regress, score_series, window_days
 
 P = Params()
+FLAT = Params(recency_weights=(1.0,) * 5)   # 重みなし（連続・リセットのルールだけを確かめる）
 
 
-def run(zs, sox=None):
-    st = RuleState(P)
+def run(zs, sox=None, p=FLAT):
+    st = RuleState(p)
     sox = sox or [1.0] * len(zs)
     return [st.step(z, m) for z, m in zip(zs, sox)]
 
@@ -135,4 +136,72 @@ def test_window_days_marks_reset_and_earnings():
     assert sum(1 for x in w if x["status"] != EARN) == 5
     assert any(x["status"] == EARN for x in w)
     last = df.iloc[-1]
-    assert sum(x["pts"] for x in w if x["counted"]) == pytest.approx(last["score"])
+    assert sum(x["pts"] * x["w"] for x in w if x["counted"]) == pytest.approx(last["score"])
+    ww = window_days(df, P, weak=True)
+    assert sum(x["pts"] * x["w"] for x in ww if x["counted"]) == pytest.approx(last["w_score"])
+
+
+# ---- 新しい日ほど重く ----
+
+def test_recency_weights_default():
+    assert P.recency_weights == (1.0, 0.9, 0.8, 0.7, 0.6)
+
+
+def test_recency_example_order_matters():
+    # 話し合いの例（連続倍率の影響を除くため、勝ち負けの点数を直接比べる）
+    st = RuleState(P)
+    st.pts_log = [3, 1, 1, 1, 1]
+    lo, k = 0, 4
+    score_p = sum(P.weight(k - j) * st.pts_log[j] for j in range(lo, k + 1))
+    st.pts_log = [1, 1, 1, 1, 3]
+    score_q = sum(P.weight(k - j) * st.pts_log[j] for j in range(lo, k + 1))
+    assert score_p == pytest.approx(5.2) and score_q == pytest.approx(6.0)
+
+
+def test_weighted_streak_score():
+    # 強さ0.5で5日連続の勝ち: 点数 0.5,0.75,1.0,1.25,1.5 に 重み 0.6..1.0
+    out = run([0.5] * 5, p=P)
+    expect = 0.5 * 0.6 + 0.75 * 0.7 + 1.0 * 0.8 + 1.25 * 0.9 + 1.5 * 1.0
+    assert out[-1]["score"] == pytest.approx(expect)
+
+
+def test_z_cap_is_5():
+    dates = pd.bdate_range("2026-01-01", periods=30)
+    rng = np.random.default_rng(3)
+    m = pd.Series(rng.normal(0, 2, 30), index=dates)
+    r = m + rng.normal(0, 1, 30)
+    r.iloc[-1] += 40
+    r.iloc[-2] -= 40
+    df = score_series(r, m, p=P)
+    assert df["z"].iloc[-1] == 5.0 and df["z"].iloc[-2] == -5.0
+
+
+# ---- 弱さ（鏡写し） ----
+
+def run_weak(zs, sox=None, p=FLAT):
+    st = RuleState(p)
+    sox = sox or [-1.0] * len(zs)   # SOXが下げた日（弱さの2倍は掛からない）
+    return [st.step(-z, -m) for z, m in zip(zs, sox)]
+
+
+def test_weak_consecutive_underperformance():
+    out = run_weak([-0.5] * 5)
+    assert out[-1]["score"] == pytest.approx(5.0)
+
+
+def test_weak_sox_up_day_doubles():
+    assert run_weak([-1.0], sox=[2.0])[0]["pts"] == pytest.approx(2.0)
+    assert run_weak([-1.0], sox=[-2.0])[0]["pts"] == pytest.approx(1.0)
+
+
+def test_weak_resets_after_two_outperformances():
+    out = run_weak([-1.0, -1.0, 0.5, 0.5])
+    assert out[2]["score"] == pytest.approx(1 + 1.5 - 0.5)
+    assert out[3]["reset"] and out[3]["score"] == 0.0
+
+
+def test_series_has_both_scores():
+    dates, r, m = _series()
+    df = score_series(r, m, p=P)
+    last = df[df["status"].isin([WIN, LOSS])].iloc[-1]
+    assert last["w_status"] == (LOSS if last["status"] == WIN else WIN)

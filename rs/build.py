@@ -51,6 +51,12 @@ def _rank(scores: dict[str, float]) -> dict[str, int | None]:
     return ranks
 
 
+def _window(df: pd.DataFrame, p: Params, weak: bool) -> list[dict]:
+    return [{"date": _ds(w["date"]), "status": w["status"], "pts": _f(w["pts"], 2),
+             "counted": w["counted"], "reset": w["reset"], "w": _f(w["w"], 2)}
+            for w in window_days(df, p, weak)]
+
+
 def _entity(df: pd.DataFrame, p: Params, history_days: int) -> dict:
     last = df.iloc[-1]
     prev = df.iloc[-2] if len(df) > 1 else last
@@ -67,9 +73,12 @@ def _entity(df: pd.DataFrame, p: Params, history_days: int) -> dict:
         "z": _f(last["z"], 2),
         "pts": _f(last["pts"], 2),
         "mult": _f(last["mult"], 2),
-        "window": [{"date": _ds(w["date"]), "status": w["status"], "pts": _f(w["pts"], 2),
-                    "counted": w["counted"], "reset": w["reset"]} for w in window_days(df, p)],
-        "history": [{"d": _ds(d), "s": _f(r["score"], 2), "r": _f(r["ret"], 2),
+        "window": _window(df, p, False),
+        "w_score": _f(last["w_score"]),
+        "w_prev_score": _f(prev["w_score"]),
+        "w_streak": _f(last["w_streak"]) if last["status"] != "na" else None,
+        "w_window": _window(df, p, True),
+        "history": [{"d": _ds(d), "s": _f(r["score"], 2), "ws": _f(r["w_score"], 2), "r": _f(r["ret"], 2),
                      "e": _f(r["resid"], 2), "z": _f(r["z"], 2), "p": _f(r["pts"], 2),
                      "b": _f(r["beta"], 2), "st": r["status"], "x": bool(r["reset"])}
                     for d, r in hist.iterrows()],
@@ -135,13 +144,16 @@ def build(demo: bool = False) -> Path:
         df = score_series(gret, sox, frozenset(), p)
         group_recs.append({"name": g["name"], "members": members, **_entity(df, p, hd)})
 
+    def nz(v):
+        return v if v is not None else float("nan")
+
     for recs in (stocks, group_recs):
         key = "ticker" if recs is stocks else "name"
-        now_r = _rank({r[key]: r["score"] if r["score"] is not None else float("nan") for r in recs})
-        prev_r = _rank({r[key]: r["prev_score"] if r["prev_score"] is not None else float("nan")
-                        for r in recs})
-        for r in recs:
-            r["rank"], r["prev_rank"] = now_r[r[key]], prev_r[r[key]]
+        for pre in ("", "w_"):
+            now_r = _rank({r[key]: nz(r[pre + "score"]) for r in recs})
+            prev_r = _rank({r[key]: nz(r[pre + "prev_score"]) for r in recs})
+            for r in recs:
+                r[pre + "rank"], r[pre + "prev_rank"] = now_r[r[key]], prev_r[r[key]]
         recs.sort(key=lambda r: (r["rank"] is None, r["rank"] or 0))
 
     out = {

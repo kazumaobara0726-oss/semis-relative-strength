@@ -42,7 +42,7 @@ body { background: #f6f6f4; }
   line-height: 1.5;
   font-size: 15px;
 }
-body > .viz-root { max-width: 1180px; margin: 0 auto; padding: 16px 16px 40px; min-height: 100vh; }
+body > .viz-root:not(.tooltip) { max-width: 1180px; margin: 0 auto; padding: 16px 16px 40px; min-height: 100vh; }
 h1 { font-size: 22px; margin: 4px 0; }
 h2 { font-size: 18px; margin: 28px 0 4px; }
 .meta { color: var(--text-secondary); font-size: 14px; }
@@ -54,6 +54,9 @@ h2 { font-size: 18px; margin: 28px 0 4px; }
 .neg-ink { color: var(--neg); }
 
 /* サブセクター */
+.tabs { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; padding: 3px; background: var(--surface-1); margin: 6px 0 6px; }
+.tab { border: 0; background: none; color: var(--text-secondary); font: inherit; font-size: 14px; padding: 5px 14px; border-radius: 999px; cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--text-primary); color: var(--surface-1); font-weight: 700; }
 .group-list { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
 .g-row {
   display: grid;
