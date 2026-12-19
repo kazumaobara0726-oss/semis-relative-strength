@@ -1,0 +1,1985 @@
+{
+ "ALAB": [
+  {
+   "date": "2024-05-08",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-08-06",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-11-04",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-02-10",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-05-06",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-08-05",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-11-04",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-02-10",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-05-05",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-08-04",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-11-03",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2027-02-09",
+   "hour": "amc",
+   "source": "yfinance"
+  }
+ ],
+ "AMAT": [
+  {
+   "date": "2024-05-16",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-08-15",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-11-14",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-02-13",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-05-15",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-08-14",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-11-13",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-02-12",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-05-14",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-08-13",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-11-12",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2027-02-11",
+   "hour": "amc",
+   "source": "yfinance"
+  }
+ ],
+ "AMD": [
+  {
+   "date": "2024-04-30",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-07-30",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-10-29",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-02-04",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-05-06",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-08-05",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-11-04",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-02-03",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-05-05",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-08-04",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-11-03",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2027-02-02",
+   "hour": "amc",
+   "source": "yfinance"
+  }
+ ],
+ "AMKR": [
+  {
+   "date": "2024-04-29",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-07-29",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-10-28",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-02-10",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-04-28",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-07-28",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-10-27",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-02-09",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-04-27",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-07-27",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-10-26",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2027-02-08",
+   "hour": "amc",
+   "source": "yfinance"
+  }
+ ],
+ "ARM": [
+  {
+   "date": "2024-05-08",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-07-31",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-11-07",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-02-05",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-05-07",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-07-30",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-11-05",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-02-04",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-05-05",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-07-29",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-11-04",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2027-02-03",
+   "hour": "amc",
+   "source": "yfinance"
+  }
+ ],
+ "ASML": [
+  {
+   "date": "2024-04-17",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-07-17",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-10-15",
+   "hour": "dmh",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-01-29",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-04-16",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-07-16",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-10-15",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-01-27",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-04-14",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-07-13",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-10-14",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2027-01-27",
+   "hour": "bmo",
+   "source": "yfinance"
+  }
+ ],
+ "AVGO": [
+  {
+   "date": "2024-06-12",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-09-05",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-12-12",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-03-06",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-06-05",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-09-04",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-12-11",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-03-04",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-06-03",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-09-02",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-12-09",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2027-03-03",
+   "hour": "amc",
+   "source": "yfinance"
+  }
+ ],
+ "BE": [
+  {
+   "date": "2024-05-08",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-08-08",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-11-07",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-02-27",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-04-30",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-07-31",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-10-28",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-02-05",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-04-28",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-07-28",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-10-22",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2027-02-04",
+   "hour": "amc",
+   "source": "yfinance"
+  }
+ ],
+ "CAT": [
+  {
+   "date": "2024-04-25",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-08-06",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-10-30",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-01-30",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-04-30",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-08-05",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-10-29",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-01-29",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-04-30",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-08-04",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-10-29",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2027-02-02",
+   "hour": "bmo",
+   "source": "yfinance"
+  }
+ ],
+ "CBRS": [
+  {
+   "date": "2026-06-23",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-08-12",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-11-12",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2027-03-18",
+   "hour": "amc",
+   "source": "yfinance"
+  }
+ ],
+ "COHR": [
+  {
+   "date": "2024-05-07",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-08-15",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-11-06",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-02-05",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-05-07",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-08-13",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-11-05",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-02-04",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-05-06",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-08-12",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-11-04",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2027-02-03",
+   "hour": "amc",
+   "source": "yfinance"
+  }
+ ],
+ "CRDO": [
+  {
+   "date": "2024-05-29",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-09-04",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-12-02",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-03-04",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-06-02",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-09-03",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-12-01",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-03-02",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-06-01",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-09-01",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-12-01",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2027-03-03",
+   "hour": "amc",
+   "source": "yfinance"
+  }
+ ],
+ "CRWV": [
+  {
+   "date": "2025-05-14",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-08-12",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-11-10",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-02-26",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-05-07",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-08-11",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-11-10",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2027-02-25",
+   "hour": "amc",
+   "source": "yfinance"
+  }
+ ],
+ "FORM": [
+  {
+   "date": "2024-05-01",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-07-31",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-10-30",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-02-05",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-04-30",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-07-30",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-10-29",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-02-04",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-04-29",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-07-29",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-10-28",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2027-02-03",
+   "hour": "amc",
+   "source": "yfinance"
+  }
+ ],
+ "INTC": [
+  {
+   "date": "2024-04-25",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-08-01",
+   "hour": "dmh",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-10-31",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-01-30",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-04-24",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-07-24",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-10-23",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-01-22",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-04-23",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-07-23",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-10-29",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2027-01-28",
+   "hour": "amc",
+   "source": "yfinance"
+  }
+ ],
+ "IREN": [
+  {
+   "date": "2024-05-15",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-08-28",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-11-26",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-02-12",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-05-14",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-08-28",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-11-06",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-02-05",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-05-08",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-08-27",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-11-05",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2027-02-04",
+   "hour": "amc",
+   "source": "yfinance"
+  }
+ ],
+ "KLAC": [
+  {
+   "date": "2024-04-25",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-07-24",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-10-30",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-01-30",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-04-30",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-07-31",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-10-29",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-01-29",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-04-29",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-07-28",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-10-28",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2027-01-28",
+   "hour": "amc",
+   "source": "yfinance"
+  }
+ ],
+ "LITE": [
+  {
+   "date": "2024-05-06",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-08-14",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-11-07",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-02-06",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-05-06",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-08-12",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-11-04",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-02-03",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-05-05",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-08-11",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-11-02",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2027-02-02",
+   "hour": "bmo",
+   "source": "yfinance"
+  }
+ ],
+ "LRCX": [
+  {
+   "date": "2024-04-24",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-07-31",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-10-23",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-01-29",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-04-23",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-07-30",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-10-22",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-01-28",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-04-22",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-07-29",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-10-21",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2027-01-27",
+   "hour": "amc",
+   "source": "yfinance"
+  }
+ ],
+ "MRVL": [
+  {
+   "date": "2024-05-30",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-08-29",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-12-03",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-03-05",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-05-29",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-08-28",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-12-02",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-03-05",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-05-27",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-08-27",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-12-01",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2027-03-04",
+   "hour": "amc",
+   "source": "yfinance"
+  }
+ ],
+ "MU": [
+  {
+   "date": "2024-06-26",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-09-25",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-12-18",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-03-20",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-06-25",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-09-23",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-12-17",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-03-18",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-06-24",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-09-30",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-12-17",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2027-03-24",
+   "hour": "amc",
+   "source": "yfinance"
+  }
+ ],
+ "NBIS": [
+  {
+   "date": "2022-02-15",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2022-04-27",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2022-11-03",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-02-20",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-05-20",
+   "hour": "dmh",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-08-07",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-11-11",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-02-12",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-05-13",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-08-12",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-11-12",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2027-02-11",
+   "hour": "bmo",
+   "source": "yfinance"
+  }
+ ],
+ "NVDA": [
+  {
+   "date": "2024-05-22",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-08-28",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-11-20",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-02-26",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-05-28",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-08-27",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-11-19",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-02-25",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-05-20",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-08-26",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-11-17",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2027-02-24",
+   "hour": "amc",
+   "source": "yfinance"
+  }
+ ],
+ "QCOM": [
+  {
+   "date": "2024-05-01",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-07-31",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-11-06",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-02-05",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-04-30",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-07-30",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-11-05",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-02-04",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-04-29",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-07-29",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-11-04",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2027-02-03",
+   "hour": "amc",
+   "source": "yfinance"
+  }
+ ],
+ "SITM": [
+  {
+   "date": "2024-05-09",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-08-07",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-11-06",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-02-05",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-05-07",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-08-06",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-11-05",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-02-04",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-05-06",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-08-05",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-11-04",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2027-02-03",
+   "hour": "amc",
+   "source": "yfinance"
+  }
+ ],
+ "SKHY": [
+  {
+   "date": "2026-07-28",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-10-27",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2027-01-27",
+   "hour": "amc",
+   "source": "yfinance"
+  }
+ ],
+ "SNDK": [
+  {
+   "date": "2025-05-07",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-08-14",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-11-06",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-01-29",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-04-30",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-08-05",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-10-29",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2027-02-10",
+   "hour": "amc",
+   "source": "yfinance"
+  }
+ ],
+ "STX": [
+  {
+   "date": "2024-04-23",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-07-23",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-10-22",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-01-21",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-04-29",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-07-29",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-10-28",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-01-27",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-04-28",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-07-28",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-10-27",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2027-01-26",
+   "hour": "amc",
+   "source": "yfinance"
+  }
+ ],
+ "TER": [
+  {
+   "date": "2024-04-24",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-07-24",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-10-23",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-01-29",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-04-28",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-07-29",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-10-28",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-02-02",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-04-28",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-07-28",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-10-27",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2027-01-27",
+   "hour": "amc",
+   "source": "yfinance"
+  }
+ ],
+ "TSEM": [
+  {
+   "date": "2024-05-09",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-07-24",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-11-13",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-02-10",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-05-14",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-08-04",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-11-10",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-02-11",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-05-13",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-08-04",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-11-02",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2027-02-10",
+   "hour": "bmo",
+   "source": "yfinance"
+  }
+ ],
+ "TSM": [
+  {
+   "date": "2024-04-18",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-07-18",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-10-17",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-01-16",
+   "hour": "",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-04-17",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-07-17",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-10-15",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-01-15",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-04-15",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-07-16",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-10-15",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2027-01-14",
+   "hour": "bmo",
+   "source": "yfinance"
+  }
+ ],
+ "TXN": [
+  {
+   "date": "2024-04-23",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-07-23",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-10-22",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-01-23",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-04-23",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-07-22",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-10-21",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-01-27",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-04-22",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-07-22",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-10-21",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2027-01-26",
+   "hour": "amc",
+   "source": "yfinance"
+  }
+ ],
+ "VRT": [
+  {
+   "date": "2024-04-24",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-07-24",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-10-23",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-02-12",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-04-23",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-07-30",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-10-22",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-02-11",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-04-22",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-07-29",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-10-28",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2027-02-10",
+   "hour": "bmo",
+   "source": "yfinance"
+  }
+ ],
+ "WDC": [
+  {
+   "date": "2024-04-25",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-07-31",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2024-10-24",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-01-29",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-04-30",
+   "hour": "bmo",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-07-30",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2025-10-30",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-01-29",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-04-30",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-08-05",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2026-10-22",
+   "hour": "amc",
+   "source": "yfinance"
+  },
+  {
+   "date": "2027-01-28",
+   "hour": "amc",
+   "source": "yfinance"
+  }
+ ]
+}
