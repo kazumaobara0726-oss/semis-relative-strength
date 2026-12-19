@@ -119,29 +119,46 @@ function renderFilters() {
 }
 function setFilter(f) { filter = f; renderFilters(); renderStocks(); }
 
+function cardHTML(s, weak) {
+  const pre = weak ? "w_" : "";
+  const sc = s[pre + "score"];
+  const today = s.status === "earn"
+    ? `<div class="c-note">本日は決算の反応日のため、スコアの計算から除外しています</div>`
+    : `<div class="c-today">
+        <span>騰落率 <b class="${ink(s.ret)}">${pct(s.ret)}</b></span>
+        <span>β <b>${s.beta == null ? "—" : s.beta.toFixed(2)}</b></span>
+        <span>独自の値動き <b class="${ink(s.resid)}">${sign(s.resid)}</b></span>
+      </div>`;
+  return `<button class="card" data-t="${esc(s.ticker)}" aria-label="${esc(s.ticker)} の詳細を開く">
+    ${earnBadge(s.earnings)}
+    <div class="c-head"><span class="c-rank num">${s[pre + "rank"] ?? "—"}位</span><span class="c-ticker">${esc(s.ticker)}</span><span class="c-group">${esc(s.group)}</span></div>
+    <div class="c-score-row"><span class="c-score num ${weak ? "neg-ink" : "pos-ink"}">${sign(sc, 1)}</span><span class="c-streak">${weak ? weakStreakText(s) : streakText(s)}</span><span class="c-streak">${moveHTML(s[pre + "rank"], s[pre + "prev_rank"])}</span></div>
+    ${boxesHTML(s[pre + "window"], weak)}
+    ${today}
+  </button>`;
+}
+
 function renderStocks() {
+  const n = (DATA.params && DATA.params.stock_top_n) || 10;
   let list = DATA.stocks;
   if (filter === "決算が近い") list = list.filter((s) => s.earnings);
   else if (filter !== "すべて") list = list.filter((s) => s.group === filter);
-  if (!list.length) { $("#stocks").innerHTML = `<div class="empty">該当する銘柄はありません。</div>`; return; }
-  $("#stocks").innerHTML = list.map((s) => {
-    const today = s.status === "earn"
-      ? `<div class="c-note">本日は決算の反応日のため、スコアの計算から除外しています</div>`
-      : `<div class="c-today">
-          <span>騰落率 <b class="${ink(s.ret)}">${pct(s.ret)}</b></span>
-          <span>β <b>${s.beta == null ? "—" : s.beta.toFixed(2)}</b></span>
-          <span>独自の値動き <b class="${ink(s.resid)}">${sign(s.resid)}</b></span>
-          <span>点数 <b class="${ink(s.pts)}">${sign(s.pts)}</b></span>
-        </div>`;
-    return `<button class="card" data-t="${esc(s.ticker)}" aria-label="${esc(s.ticker)} の詳細を開く">
-      ${earnBadge(s.earnings)}
-      <div class="c-head"><span class="c-rank num">${s.rank ?? "—"}位</span><span class="c-ticker">${esc(s.ticker)}</span><span class="c-group">${esc(s.group)}</span></div>
-      <div class="c-score-row"><span class="c-score num ${ink(s.score)}">${sign(s.score, 1)}</span><span class="c-streak">${streakText(s)}</span><span class="c-streak">${moveHTML(s.rank, s.prev_rank)}</span></div>
-      ${boxesHTML(s.window)}
-      ${today}
-    </button>`;
-  }).join("");
-  document.querySelectorAll(".card").forEach((c) => c.addEventListener("click", (ev) => openDetail(c.dataset.t)));
+  const top = (pre) => list
+    .filter((s) => (s[pre + "score"] || 0) > 0)
+    .sort((a, b) => (a[pre + "rank"] ?? 999) - (b[pre + "rank"] ?? 999))
+    .slice(0, n);
+  const strong = top(""), weak = top("w_");
+  const empty = `<div class="empty">スコアがプラスの銘柄はありません。</div>`;
+  $("#stocks-strong").innerHTML = strong.length ? strong.map((s) => cardHTML(s, false)).join("") : empty;
+  $("#stocks-weak").innerHTML = weak.length ? weak.map((s) => cardHTML(s, true)).join("") : empty;
+  const shown = new Set([...strong, ...weak].map((s) => s.ticker));
+  const rest = list.filter((s) => !shown.has(s.ticker));
+  $("#stocks-rest").innerHTML = rest.length
+    ? `どちらにも表示されていない銘柄: ${rest.map((s) => `<a href="#" data-t="${esc(s.ticker)}">${esc(s.ticker)}</a>`).join("、")}（タップで詳細）`
+    : "";
+  document.querySelectorAll(".card, #stocks-rest a").forEach((c) => c.addEventListener("click", (ev) => { ev.preventDefault(); openDetail(c.dataset.t); }));
+  bindBoxTips($("#stocks-strong"));
+  bindBoxTips($("#stocks-weak"));
 }
 
 /* ---------- チャート（SVG） ---------- */
@@ -237,7 +254,8 @@ function openDetail(ticker) {
     ${earnBadge(s.earnings)}
     <div class="stat-row">
       <span>順位<b class="num">${s.rank ?? "—"}位</b></span>
-      <span>スコア<b class="num ${ink(s.score)}">${sign(s.score, 1)}</b></span>
+      <span>強さスコア<b class="num pos-ink">${sign(s.score, 1)}</b></span>
+      <span>弱さスコア<b class="num neg-ink">${sign(s.w_score, 1)}</b></span>
       <span>連続<b>${streakText(s)}</b></span>
       <span>β（60日）<b class="num">${s.beta == null ? "—" : s.beta.toFixed(2)}</b></span>
       <span>普段のブレ幅<b class="num">${s.sigma == null ? "—" : s.sigma.toFixed(2) + "pt"}</b></span>
@@ -298,7 +316,5 @@ async function main() {
   renderGroups("weak", $("#groups-weak"));
   renderFilters();
   renderStocks();
-  bindBoxTips($("#stocks"));
-  new MutationObserver(() => bindBoxTips($("#stocks"))).observe($("#stocks"), { childList: true });
 }
 main();

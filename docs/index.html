@@ -16,7 +16,7 @@
 
   <section>
     <h2>サブセクターランキング</h2>
-    <p class="hint">所属銘柄の平均の値動きを、個別銘柄と同じルールで採点しています。スコアがプラスの上位5つを表示します。弱いサブセクターは、独自の値動きがマイナスの日が続くほど高スコアです（SOXが上げた日の負けは2倍）。マスは直近5日の点数です（左が古い日）。行をタップすると、そのサブセクターの銘柄に絞り込みます。</p>
+    <p class="hint">所属銘柄の平均の値動きを、個別銘柄と同じルールで採点しています。スコアがプラスの上位6つを表示します。弱いサブセクターは、独自の値動きがマイナスの日が続くほど高スコアです（SOXが上げた日の負けは2倍）。マスは直近5日の点数です（左が古い日）。行をタップすると、そのサブセクターの銘柄に絞り込みます。</p>
     <div class="group-panels">
       <div>
         <h3 class="panel-title">強いサブセクター</h3>
@@ -32,7 +32,12 @@
   <section>
     <h2>銘柄ランキング</h2>
     <div id="filters" class="filters" role="toolbar" aria-label="サブセクターで絞り込み"></div>
-    <div id="stocks" class="cards"></div>
+    <p class="hint">強い銘柄・弱い銘柄それぞれ、スコアがプラスの上位10銘柄を表示します。サブセクターで絞り込むこともできます。</p>
+    <h3 class="list-title">強い銘柄</h3>
+    <div id="stocks-strong" class="cards"></div>
+    <h3 class="list-title">弱い銘柄</h3>
+    <div id="stocks-weak" class="cards"></div>
+    <div id="stocks-rest" class="rest"></div>
   </section>
 
   <section>
