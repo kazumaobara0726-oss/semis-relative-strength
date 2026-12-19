@@ -13,7 +13,6 @@ function md(iso) { const d = new Date(iso + "T00:00:00"); return `${d.getMonth()
 
 let DATA = null;
 let filter = "すべて";
-let groupMode = "strong";
 
 /* ---------- ツールチップ ---------- */
 const tip = $("#tooltip");
@@ -81,35 +80,30 @@ function weakStreakText(e) {
   return e.status === "win" ? "直近は勝ち" : "—";
 }
 
-function renderGroups() {
-  const weak = groupMode === "weak";
+function renderGroups(mode, el) {
+  const weak = mode === "weak";
   const pre = weak ? "w_" : "";
-  document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.mode === groupMode)));
-  $("#group-hint").textContent = weak
-    ? "独自の値動きがマイナスの日が続くほど高スコアです（SOXが上げた日の負けは2倍）。マスは直近5日の弱さの点数です（左が古い日）。"
-    : "所属銘柄の平均の値動きを、個別銘柄と同じルールで採点しています。マスは直近5日の点数です（左が古い日）。";
-  const gs = [...DATA.groups].sort((a, b) => (a[pre + "rank"] ?? 99) - (b[pre + "rank"] ?? 99));
-  const maxAbs = Math.max(1, ...gs.map((g) => Math.abs(g[pre + "score"] || 0)));
-  $("#groups").innerHTML = gs.map((g) => {
-    const s = g[pre + "score"] || 0;
-    const w = (Math.abs(s) / maxAbs) * 50;
-    const good = (s >= 0) !== weak;
-    const fill = s >= 0
-      ? `left:50%;width:${w}%;background:var(${good ? "--pos" : "--neg"})`
-      : `left:${50 - w}%;width:${w}%;background:var(${good ? "--pos" : "--neg"})`;
+  const n = (DATA.params && DATA.params.group_top_n) || 5;
+  const gs = DATA.groups
+    .filter((g) => (g[pre + "score"] || 0) > 0)
+    .sort((a, b) => (a[pre + "rank"] ?? 99) - (b[pre + "rank"] ?? 99))
+    .slice(0, n);
+  if (!gs.length) {
+    el.innerHTML = `<div class="empty">スコアがプラスのサブセクターはありません。</div>`;
+    return;
+  }
+  el.innerHTML = gs.map((g) => {
     const sc = g[pre + "score"];
-    const scInk = sc == null || sc === 0 ? "" : (sc > 0) !== weak ? "pos-ink" : "neg-ink";
     return `<div class="g-row" role="row" tabindex="0" data-group="${esc(g.name)}">
       <div class="g-rank num">${g[pre + "rank"] ?? "—"}</div>
       <div class="g-move num" aria-label="前日からの順位の変化">${moveHTML(g[pre + "rank"], g[pre + "prev_rank"])}</div>
       <div class="g-name">${esc(g.name)}<span class="g-members">${g.members.map(esc).join(" · ")}</span></div>
       ${boxesHTML(g[pre + "window"], weak)}
-      <div class="bar" aria-hidden="true"><span class="zero"></span><span class="fill" style="${fill}"></span></div>
-      <div><div class="g-score num ${scInk}">${sign(sc, 1)}</div><div class="g-streak">${weak ? weakStreakText(g) : streakText(g)}</div></div>
+      <div><div class="g-score num ${weak ? "neg-ink" : "pos-ink"}">${sign(sc, 1)}</div><div class="g-streak">${weak ? weakStreakText(g) : streakText(g)}</div></div>
     </div>`;
   }).join("");
-  bindBoxTips($("#groups"));
-  document.querySelectorAll(".g-row").forEach((row) => {
+  bindBoxTips(el);
+  el.querySelectorAll(".g-row").forEach((row) => {
     const go = () => { setFilter(row.dataset.group); $("#filters").scrollIntoView({ behavior: "smooth", block: "start" }); };
     row.addEventListener("click", go);
     row.addEventListener("keydown", (ev) => { if (ev.key === "Enter") go(); });
@@ -300,8 +294,8 @@ async function main() {
     ／ 更新 ${gen.toLocaleString("ja-JP", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}
     ${DATA.missing && DATA.missing.length ? `<br>取得できなかった銘柄: ${DATA.missing.map(esc).join(", ")}` : ""}`;
   $("#demo-banner").hidden = !DATA.demo;
-  document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => { groupMode = t.dataset.mode; renderGroups(); }));
-  renderGroups();
+  renderGroups("strong", $("#groups-strong"));
+  renderGroups("weak", $("#groups-weak"));
   renderFilters();
   renderStocks();
   bindBoxTips($("#stocks"));

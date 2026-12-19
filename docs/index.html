@@ -16,12 +16,17 @@
 
   <section>
     <h2>サブセクターランキング</h2>
-    <div class="tabs" role="tablist" aria-label="ランキングの種類">
-      <button class="tab" role="tab" data-mode="strong" aria-selected="true">強いランキング</button>
-      <button class="tab" role="tab" data-mode="weak" aria-selected="false">弱いランキング</button>
+    <p class="hint">所属銘柄の平均の値動きを、個別銘柄と同じルールで採点しています。スコアがプラスの上位5つを表示します。弱いサブセクターは、独自の値動きがマイナスの日が続くほど高スコアです（SOXが上げた日の負けは2倍）。マスは直近5日の点数です（左が古い日）。行をタップすると、そのサブセクターの銘柄に絞り込みます。</p>
+    <div class="group-panels">
+      <div>
+        <h3 class="panel-title">強いサブセクター</h3>
+        <div id="groups-strong" class="group-list" role="table" aria-label="強いサブセクター"></div>
+      </div>
+      <div>
+        <h3 class="panel-title">弱いサブセクター</h3>
+        <div id="groups-weak" class="group-list" role="table" aria-label="弱いサブセクター"></div>
+      </div>
     </div>
-    <p class="hint" id="group-hint"></p>
-    <div id="groups" class="group-list" role="table" aria-label="サブセクターの強さランキング"></div>
   </section>
 
   <section>

@@ -117,6 +117,7 @@
     ],
     "reset_losses": 2,
     "earnings_badge_days": 6,
+    "group_top_n": 5,
     "history_days": 130
   }
 }
