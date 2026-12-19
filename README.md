@@ -1,0 +1,87 @@
+# 米国半導体株 相対強度
+
+米国の半導体株34銘柄と12のサブセクターについて、SOX指数に対する「相対的な強さ」を毎日採点し、Webページで見える化するツールです。
+GitHub Actions が平日の米国市場が閉まった後にデータを取得・計算し、GitHub Pages で公開します。
+
+## 考え方
+
+```
+銘柄の騰落率 ＝ β × SOXの騰落率 ＋ 独自の値動き
+```
+
+SOXの動きでは説明できない「独自の値動き」がプラスの日を **勝ち** とし、**何日も続けて勝っている銘柄を強い銘柄** とします。
+
+## スコアのルール
+
+| 項目 | 内容 |
+|---|---|
+| β・普段のブレ幅 | 前日までの直近60営業日で、銘柄の騰落率をSOXの騰落率に回帰して毎日計算（決算の反応日は除く）。ブレ幅は回帰の残差の標準偏差（下限0.5%ポイント） |
+| 独自の値動き | 騰落率 − β × SOXの騰落率（切片αは引かない。上昇トレンドを打ち消さないため） |
+| 強さ | 独自の値動き ÷ 普段のブレ幅（±3で打ち切り） |
+| 勝った日の点数 | 強さ × 連続倍率 × SOXが下げた日なら2倍。連続倍率は1日目から ×1.0, 1.5, 2.0, 2.5, 3.0（上限） |
+| 負けた日の点数 | 強さ（マイナス）をそのまま減点。倍率なし。連続日数は0に戻る |
+| リセット | 2日続けて負けたら、それまでの点数をすべて捨てる |
+| スコア | リセット以降の直近5営業日の点数の合計。点数はその日に付いた値で固定 |
+| 決算 | 反応日（取引前・取引中の発表は当日、引け後または時刻不明は翌営業日）は存在しない日として扱う。決算日まで6日以内になったらカードの上に表示 |
+| サブセクター | 所属銘柄の騰落率の単純平均（決算の反応日の銘柄は除く）に同じルールを当てはめる |
+
+パラメータは `config.json` の `params` で変えられます。
+
+## 銘柄
+
+`config.json` の `groups` で管理しています。
+
+| サブセクター | 銘柄 |
+|---|---|
+| CPU | INTC, AMD, ARM, QCOM |
+| AIアクセラレータ・カスタムチップ | NVDA, AVGO, MRVL, CBRS |
+| AI向け接続チップ | ALAB, CRDO |
+| 光通信 | COHR, LITE |
+| メモリ | MU, SKHY |
+| ストレージ | WDC, STX, SNDK |
+| 受託製造・後工程 | TSM, TSEM, AMKR |
+| 前工程の製造装置 | AMAT, LRCX, KLAC, ASML |
+| テスト | TER, FORM |
+| アナログ・タイミング | TXN, SITM |
+| ネオクラウド | NBIS, CRWV, IREN |
+| 電力 | BE, CAT, VRT |
+
+## 初回の設定
+
+1. **Finnhub の APIキーを登録する**
+   リポジトリの Settings → Secrets and variables → Actions → New repository secret
+   Name: `FINNHUB_API_KEY`、Value: Finnhub のダッシュボードに表示される APIキー
+2. **GitHub Pages を有効にする**
+   Settings → Pages → Build and deployment の Source を **GitHub Actions** にする
+3. **初回のデータを作る**
+   Actions タブ → `update` → Run workflow
+   完了すると `https://<ユーザー名>.github.io/semis-relative-strength/` で見られます
+
+以降は平日 22:15 UTC（日本時間 翌7:15）に自動で更新されます。
+
+## 手元で動かす
+
+```bash
+pip install -r requirements.txt
+python -m pytest -q             # ルールのテスト
+python -m rs.build --demo       # 架空データで docs/data.demo.json を作る
+cd docs && python -m http.server 8000
+# → http://localhost:8000/?demo で画面確認
+```
+
+本番データは `FINNHUB_API_KEY` を設定して `python -m rs.build` を実行すると `docs/data.json` に書き出されます。
+
+## ファイル構成
+
+| パス | 内容 |
+|---|---|
+| `config.json` | 銘柄・サブセクター・パラメータ |
+| `rs/scoring.py` | スコアの計算（β、独自の値動き、勝ち負け、リセット） |
+| `rs/earnings.py` | 決算日の取得と反応日の判定 |
+| `rs/prices.py` | 株価の取得（yfinance） |
+| `rs/build.py` | 全体の処理。`docs/data.json` を書き出す |
+| `docs/` | Webページ（GitHub Pages で公開） |
+| `data/earnings.json` | 取得した決算日の蓄積 |
+| `tests/` | ルールのテスト |
+
+株価は Yahoo Finance（yfinance、非公式）、決算日は Finnhub と Yahoo Finance から取得しています。投資判断は自己責任でお願いします。

@@ -1,0 +1,30 @@
+{
+  "benchmark": {"symbol": "^SOX", "name": "SOX（PHLX半導体株指数）"},
+  "groups": [
+    {"name": "CPU", "tickers": ["INTC", "AMD", "ARM", "QCOM"]},
+    {"name": "AIアクセラレータ・カスタムチップ", "tickers": ["NVDA", "AVGO", "MRVL", "CBRS"]},
+    {"name": "AI向け接続チップ", "tickers": ["ALAB", "CRDO"]},
+    {"name": "光通信", "tickers": ["COHR", "LITE"]},
+    {"name": "メモリ", "tickers": ["MU", "SKHY"]},
+    {"name": "ストレージ", "tickers": ["WDC", "STX", "SNDK"]},
+    {"name": "受託製造・後工程", "tickers": ["TSM", "TSEM", "AMKR"]},
+    {"name": "前工程の製造装置", "tickers": ["AMAT", "LRCX", "KLAC", "ASML"]},
+    {"name": "テスト", "tickers": ["TER", "FORM"]},
+    {"name": "アナログ・タイミング", "tickers": ["TXN", "SITM"]},
+    {"name": "ネオクラウド", "tickers": ["NBIS", "CRWV", "IREN"]},
+    {"name": "電力", "tickers": ["BE", "CAT", "VRT"]}
+  ],
+  "params": {
+    "window": 60,
+    "min_obs": 20,
+    "sigma_floor": 0.5,
+    "z_cap": 3.0,
+    "streak_step": 0.5,
+    "streak_max": 3.0,
+    "down_day_mult": 2.0,
+    "score_days": 5,
+    "reset_losses": 2,
+    "earnings_badge_days": 6,
+    "history_days": 130
+  }
+}

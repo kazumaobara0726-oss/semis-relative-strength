@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>米国半導体株 相対強度</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="viz-root">
+  <header class="top">
+    <h1>米国半導体株 相対強度</h1>
+    <div id="meta" class="meta">読み込み中…</div>
+    <div id="demo-banner" class="banner" hidden>これは画面確認用の<strong>架空データ</strong>です。実在の株価ではありません。</div>
+  </header>
+
+  <section>
+    <h2>サブセクターの強さランキング</h2>
+    <p class="hint">所属銘柄の平均の値動きを、個別銘柄と同じルールで採点しています。マスは直近5日の点数です（左が古い日）。</p>
+    <div id="groups" class="group-list" role="table" aria-label="サブセクターの強さランキング"></div>
+  </section>
+
+  <section>
+    <h2>銘柄ランキング</h2>
+    <div id="filters" class="filters" role="toolbar" aria-label="サブセクターで絞り込み"></div>
+    <div id="stocks" class="cards"></div>
+  </section>
+
+  <section>
+    <details class="rules">
+      <summary>スコアの計算方法</summary>
+      <div class="rules-body">
+        <p><b>考え方</b>：銘柄の騰落率 ＝ β × SOXの騰落率 ＋ 独自の値動き。SOXの動きでは説明できない「独自の値動き」がプラスの日を<b>勝ち</b>とし、何日も続けて勝っている銘柄を強い銘柄とします。</p>
+        <ol>
+          <li><b>β と 普段のブレ幅</b>：前日までの直近60営業日から毎日計算します（決算の反応日は除く）。</li>
+          <li><b>独自の値動き</b> ＝ 騰落率 − β × SOXの騰落率</li>
+          <li><b>強さ</b> ＝ 独自の値動き ÷ 普段のブレ幅（±3で打ち切り）</li>
+          <li><b>勝った日の点数</b> ＝ 強さ × 連続倍率 × SOXが下げた日なら2倍<br>連続倍率は連続1日目から ×1.0, ×1.5, ×2.0, ×2.5, ×3.0（上限）</li>
+          <li><b>負けた日</b>：強さ（マイナス）をそのまま減点し、連続日数を0に戻します。<b>2日続けて負けたらスコアをリセット</b>します。</li>
+          <li><b>スコア</b> ＝ リセット以降の直近5営業日の点数の合計。点数はその日に付いた値で固定です。</li>
+          <li><b>決算</b>：反応日（取引前の発表は当日、引け後の発表は翌営業日）は存在しない日として扱います。決算日まで6日以内になると、カードの上に表示します。</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <footer class="foot">
+    <span>株価: Yahoo Finance（yfinance）／ 決算日: Finnhub・Yahoo Finance。投資判断は自己責任で。</span>
+  </footer>
+</div>
+
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="viz-root dialog-inner">
+    <div class="dialog-head">
+      <h3 id="detail-title"></h3>
+      <button class="close" id="detail-close" aria-label="閉じる">×</button>
+    </div>
+    <div id="detail-body"></div>
+  </div>
+</dialog>
+
+<div id="tooltip" class="viz-root tooltip" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
