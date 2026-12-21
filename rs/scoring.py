@@ -23,10 +23,10 @@ class Params:
     streak_step: float = 0.5    # 連続倍率の1日あたりの上がり幅
     streak_max: float = 3.0     # 連続倍率の上限
     down_day_mult: float = 2.0  # SOXが下げた日の勝ちの倍率
-    score_days: int = 5         # スコアに入れる直近の日数
+    score_days: int = 3         # スコアに入れる直近の日数
     reset_losses: int = 2       # この日数続けて負けたらリセット
     # 新しい日ほど重く: [当日, 1日前, 2日前, ...]（決算の反応日は数えない）
-    recency_weights: tuple = (1.0, 0.9, 0.8, 0.7, 0.6)
+    recency_weights: tuple = (1.0, 0.9, 0.8)
 
     @classmethod
     def from_dict(cls, d: dict) -> "Params":

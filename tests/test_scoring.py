@@ -5,7 +5,8 @@ import pytest
 from rs.scoring import EARN, LOSS, WIN, Params, RuleState, regress, score_series, window_days
 
 P = Params()
-FLAT = Params(recency_weights=(1.0,) * 5)   # 重みなし（連続・リセットのルールだけを確かめる）
+FLAT = Params(score_days=5, recency_weights=(1.0,) * 5)   # 5日・重みなし（連続・リセットのルールだけを確かめる）
+W5 = Params(score_days=5, recency_weights=(1.0, 0.9, 0.8, 0.7, 0.6))
 
 
 def run(zs, sox=None, p=FLAT):
@@ -133,7 +134,7 @@ def test_window_days_marks_reset_and_earnings():
     dates, r, m = _series(n=40)
     df = score_series(r, m, excluded={dates[-2]}, p=P)
     w = window_days(df, P)
-    assert sum(1 for x in w if x["status"] != EARN) == 5
+    assert sum(1 for x in w if x["status"] != EARN) == P.score_days
     assert any(x["status"] == EARN for x in w)
     last = df.iloc[-1]
     assert sum(x["pts"] * x["w"] for x in w if x["counted"]) == pytest.approx(last["score"])
@@ -143,25 +144,29 @@ def test_window_days_marks_reset_and_earnings():
 
 # ---- 新しい日ほど重く ----
 
-def test_recency_weights_default():
-    assert P.recency_weights == (1.0, 0.9, 0.8, 0.7, 0.6)
+def test_defaults_3_days():
+    assert P.score_days == 3
+    assert P.recency_weights == (1.0, 0.9, 0.8)
+
+
+def test_only_last_3_days_count_by_default():
+    out = run([1.0] * 5, p=Params(recency_weights=(1.0, 1.0, 1.0)))
+    # 点数 1, 1.5, 2, 2.5, 3 のうち直近3日だけ
+    assert out[-1]["score"] == pytest.approx(2 + 2.5 + 3)
 
 
 def test_recency_example_order_matters():
     # 話し合いの例（連続倍率の影響を除くため、勝ち負けの点数を直接比べる）
-    st = RuleState(P)
-    st.pts_log = [3, 1, 1, 1, 1]
-    lo, k = 0, 4
-    score_p = sum(P.weight(k - j) * st.pts_log[j] for j in range(lo, k + 1))
-    st.pts_log = [1, 1, 1, 1, 3]
-    score_q = sum(P.weight(k - j) * st.pts_log[j] for j in range(lo, k + 1))
+    pts_p, pts_q, k = [3, 1, 1, 1, 1], [1, 1, 1, 1, 3], 4
+    score_p = sum(W5.weight(k - j) * pts_p[j] for j in range(k + 1))
+    score_q = sum(W5.weight(k - j) * pts_q[j] for j in range(k + 1))
     assert score_p == pytest.approx(5.2) and score_q == pytest.approx(6.0)
 
 
 def test_weighted_streak_score():
-    # 強さ0.5で5日連続の勝ち: 点数 0.5,0.75,1.0,1.25,1.5 に 重み 0.6..1.0
+    # 強さ0.5で5日連続の勝ち: 点数 0.5,0.75,1.0,1.25,1.5 のうち直近3日に 重み 0.8, 0.9, 1.0
     out = run([0.5] * 5, p=P)
-    expect = 0.5 * 0.6 + 0.75 * 0.7 + 1.0 * 0.8 + 1.25 * 0.9 + 1.5 * 1.0
+    expect = 1.0 * 0.8 + 1.25 * 0.9 + 1.5 * 1.0
     assert out[-1]["score"] == pytest.approx(expect)
 
 
