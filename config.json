@@ -110,13 +110,14 @@
     "score_days": 3,
     "recency_weights": [
       1.0,
-      0.9,
-      0.8
+      0.8,
+      0.7
     ],
     "reset_losses": 2,
     "earnings_badge_days": 6,
     "group_top_n": 6,
     "stock_top_n": 10,
-    "history_days": 130
+    "history_days": 130,
+    "trend_lookback": 20
   }
 }

@@ -146,7 +146,7 @@ def test_window_days_marks_reset_and_earnings():
 
 def test_defaults_3_days():
     assert P.score_days == 3
-    assert P.recency_weights == (1.0, 0.9, 0.8)
+    assert P.recency_weights == (1.0, 0.8, 0.7)
 
 
 def test_only_last_3_days_count_by_default():
@@ -164,9 +164,9 @@ def test_recency_example_order_matters():
 
 
 def test_weighted_streak_score():
-    # 強さ0.5で5日連続の勝ち: 点数 0.5,0.75,1.0,1.25,1.5 のうち直近3日に 重み 0.8, 0.9, 1.0
+    # 強さ0.5で5日連続の勝ち: 点数 0.5,0.75,1.0,1.25,1.5 のうち直近3日に 重み 0.7, 0.8, 1.0
     out = run([0.5] * 5, p=P)
-    expect = 1.0 * 0.8 + 1.25 * 0.9 + 1.5 * 1.0
+    expect = 1.0 * 0.7 + 1.25 * 0.8 + 1.5 * 1.0
     assert out[-1]["score"] == pytest.approx(expect)
 
 
@@ -210,3 +210,33 @@ def test_series_has_both_scores():
     df = score_series(r, m, p=P)
     last = df[df["status"].isin([WIN, LOSS])].iloc[-1]
     assert last["w_status"] == (LOSS if last["status"] == WIN else WIN)
+
+
+# ---- 傾向 ----
+
+from rs.trends import summarize  # noqa: E402
+
+
+def _df(scores, wscores=None):
+    idx = pd.bdate_range("2026-01-01", periods=len(scores))
+    return pd.DataFrame({"score": scores, "w_score": wscores or [0.0] * len(scores)}, index=idx)
+
+
+def test_trend_lasting_and_faded():
+    dfs = {
+        "A": _df([0] * 10 + [1.0] * 8),            # 8日連続で強い
+        "B": _df([0] * 5 + [1.0] * 7 + [0, 0]),    # 7日続いた強さが2日前に途切れた
+        "C": _df([0] * 17 + [2.0]),                # 新たに強くなった
+    }
+    t = summarize(dfs, lookback=20)["strong"]
+    assert [x["name"] for x in t["lasting"]] == ["A"]
+    assert t["lasting"][0]["run"] == 8
+    assert [x["name"] for x in t["faded"]] == ["B"]
+    assert t["faded"][0]["prev_run"] == 7 and t["faded"][0]["ended_ago"] == 2
+    assert [x["name"] for x in t["new"]] == ["C"]
+
+
+def test_trend_weak_side():
+    dfs = {"A": _df([0] * 5, [0, 1, 1, 1, 1])}
+    t = summarize(dfs, lookback=20)["weak"]
+    assert t["lasting"][0]["name"] == "A" and t["lasting"][0]["run"] == 4

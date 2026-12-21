@@ -295,6 +295,53 @@ function bindBoxTips(root) {
   });
 }
 
+/* ---------- 傾向 ---------- */
+function agoText(ago) { return ago <= 1 ? "本日" : `${ago - 1}営業日前`; }
+
+function trendCard(t, weak, lb, isStock) {
+  const word = weak ? "弱" : "強";
+  const tags = (items, fmt) => items.length
+    ? items.map((x) => `<span class="tag"><b>${esc(x.name)}</b> <small>${fmt(x)}</small></span>`).join("")
+    : `<span class="hint">該当なし</span>`;
+  const lastingNames = new Set(t.lasting.map((x) => x.name));
+  const frequent = t.frequent.filter((x) => !lastingNames.has(x.name) && x.pos_days >= Math.ceil(lb / 2));
+  return `<div class="trend-card">
+    <h4 class="${weak ? "neg" : "pos"}">${word}い${isStock ? "銘柄" : "サブセクター"}</h4>
+    <dl>
+      <dt>${word}い状態が続いている</dt>
+      <dd>${tags(t.lasting, (x) => `${x.run}日連続`)}</dd>
+      <dt>連続ではないが${word}い日が多い（直近${lb}日中）</dt>
+      <dd>${tags(frequent, (x) => `${x.pos_days}日`)}</dd>
+      <dt>新たに${word}くなった</dt>
+      <dd>${tags(t.new, (x) => x.run === 1 ? "本日から" : `${x.run}日目`)}</dd>
+      <dt>${word}い状態が途切れた</dt>
+      <dd>${tags(t.faded, (x) => `${x.prev_run}日続いて${agoText(x.ended_ago)}途切れた`)}</dd>
+    </dl>
+  </div>`;
+}
+
+function renderTrends() {
+  const T = DATA.trends;
+  if (!T) { $("#trends").innerHTML = ""; return; }
+  const lb = T.lookback;
+  $("#trend-title").textContent = `傾向（直近${lb}営業日）`;
+  const top = (arr) => (arr && arr.length ? arr[0] : null);
+  const phrase = (x, word) => x ? `<b>${esc(x.name)}</b>（${x.run}日連続で${word}い）` : `なし`;
+  const gS = top(T.groups.strong.lasting), gW = top(T.groups.weak.lasting);
+  const sS = top(T.stocks.strong.lasting), sW = top(T.stocks.weak.lasting);
+  $("#trends").innerHTML = `
+    <div class="trend-lead">
+      いちばん長く強い状態が続いているのは、サブセクターでは ${phrase(gS, "強")}、銘柄では ${phrase(sS, "強")}。<br>
+      いちばん長く弱い状態が続いているのは、サブセクターでは ${phrase(gW, "弱")}、銘柄では ${phrase(sW, "弱")}。
+    </div>
+    <div class="trend-block"><h3>サブセクター</h3><div class="trend-cols">
+      ${trendCard(T.groups.strong, false, lb, false)}${trendCard(T.groups.weak, true, lb, false)}
+    </div></div>
+    <div class="trend-block"><h3>銘柄</h3><div class="trend-cols">
+      ${trendCard(T.stocks.strong, false, lb, true)}${trendCard(T.stocks.weak, true, lb, true)}
+    </div></div>`;
+}
+
 /* ---------- 起動 ---------- */
 async function main() {
   const demo = new URLSearchParams(location.search).has("demo");
@@ -316,5 +363,6 @@ async function main() {
   renderGroups("weak", $("#groups-weak"));
   renderFilters();
   renderStocks();
+  renderTrends();
 }
 main();

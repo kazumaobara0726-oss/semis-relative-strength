@@ -16,6 +16,7 @@ import numpy as np
 import pandas as pd
 
 from . import earnings as earn
+from . import trends
 from .scoring import EARN, Params, score_series, window_days
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -133,6 +134,7 @@ def build(demo: bool = False) -> Path:
 
     # サブセクター: 決算の反応日の銘柄を除いた単純平均の騰落率に、同じルールを当てはめる
     group_recs = []
+    group_dfs: dict[str, pd.DataFrame] = {}
     for g in groups:
         members = [t for t in g["tickers"] if t in stock_dfs]
         if not members:
@@ -142,6 +144,7 @@ def build(demo: bool = False) -> Path:
             mat.loc[mat.index.isin(list(excluded[t])), t] = np.nan
         gret = mat.mean(axis=1, skipna=True)
         df = score_series(gret, sox, frozenset(), p)
+        group_dfs[g["name"]] = df
         group_recs.append({"name": g["name"], "members": members, **_entity(df, p, hd)})
 
     def nz(v):
@@ -167,6 +170,11 @@ def build(demo: bool = False) -> Path:
         "missing": missing,
         "groups": group_recs,
         "stocks": stocks,
+        "trends": {
+            "lookback": int(cfg["params"].get("trend_lookback", 20)),
+            "groups": trends.summarize(group_dfs, int(cfg["params"].get("trend_lookback", 20))),
+            "stocks": trends.summarize(stock_dfs, int(cfg["params"].get("trend_lookback", 20))),
+        },
     }
     path = ROOT / "docs" / ("data.demo.json" if demo else "data.json")
     path.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

@@ -167,3 +167,18 @@ table.days th { color: var(--text-secondary); font-weight: 600; }
 .rules-body li { margin: 4px 0; }
 .foot { margin-top: 28px; font-size: 12px; color: var(--text-secondary); }
 .empty { padding: 20px; color: var(--text-secondary); }
+
+/* 傾向 */
+.trend-lead { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; font-size: 14px; margin-bottom: 12px; }
+.trend-block h3 { font-size: 15px; margin: 16px 0 8px; }
+.trend-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 720px) { .trend-cols { grid-template-columns: 1fr; } }
+.trend-card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; font-size: 14px; }
+.trend-card h4 { margin: 0 0 4px; font-size: 14px; }
+.trend-card h4.pos { color: var(--pos); }
+.trend-card h4.neg { color: var(--neg); }
+.trend-card dl { margin: 0; }
+.trend-card dt { font-size: 12px; color: var(--text-secondary); margin-top: 8px; }
+.trend-card dd { margin: 2px 0 0; }
+.trend-card .tag { display: inline-block; margin: 2px 6px 2px 0; }
+.trend-card .tag small { color: var(--text-secondary); }
