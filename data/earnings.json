@@ -304,7 +304,7 @@
    "source": "yfinance"
   },
   {
-   "date": "2027-02-02",
+   "date": "2027-02-03",
    "hour": "",
    "source": "finnhub"
   }
@@ -698,7 +698,7 @@
    "source": "finnhub"
   },
   {
-   "date": "2027-03-02",
+   "date": "2027-03-01",
    "hour": "",
    "source": "finnhub"
   }
@@ -1174,7 +1174,7 @@
    "source": "finnhub"
   },
   {
-   "date": "2027-03-04",
+   "date": "2027-03-03",
    "hour": "amc",
    "source": "finnhub"
   }
